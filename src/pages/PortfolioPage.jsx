@@ -7,6 +7,7 @@ import Tech from "../components/Tech";
 import About from "../components/About";
 import Credentials from "../components/Credentials";
 import Feedbacks from "../components/Feedbacks";
+import LinkedInHighlights from "../components/LinkedInHighlights";
 import Contact from "../components/Contact";
 
 const Terminal = lazy(() => import("../components/Terminal"));
@@ -31,6 +32,7 @@ export default function PortfolioPage() {
         <About />
         <Credentials />
         <Feedbacks />
+        <LinkedInHighlights />
         <Contact />
       </main>
       <footer className="wrap">
