@@ -1,0 +1,1 @@
+import{j as a}from"./index-DfmR0rn8.js";import{T as e}from"./TerminalWindow-wBoa9ynL.js";const r=()=>a.jsx(e,{variant:"page"});function m(){return a.jsx("main",{className:"terminal-page",children:a.jsx(r,{})})}export{m as default};
