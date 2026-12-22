@@ -1,76 +1,48 @@
-import React, { Suspense, useEffect, useState } from "react";
+import { Suspense, useState, useLayoutEffect } from "react";
 import { Canvas } from "@react-three/fiber";
-import { OrbitControls, Preload, useGLTF } from "@react-three/drei";
+import { Center, OrbitControls, useGLTF, useTexture } from "@react-three/drei";
+import { MeshBasicMaterial, SRGBColorSpace } from "three";
+import editor from "./editor.svg?url";
+import Icon from "../Icon";
 
-import CanvasLoader from "../Loader";
-import { useForceUpdate, useIsMobile } from "@hooks";
+function Computer({ onReady }) {
+  const { scene, materials } = useGLTF("/mouad_pc/pcMouad.gltf");
+  const display = useTexture(editor);
+  useLayoutEffect(() => {
+    // Match the monitor's UVs without changing the original glTF assets.
+    const screen = materials["Material.074_30"] && scene.getObjectByProperty("material", materials["Material.074_30"]);
+    onReady(true);
+    if (!screen) return;
+    const original = screen.material;
+    display.flipY = false;
+    display.colorSpace = SRGBColorSpace;
+    display.needsUpdate = true;
+    const material = new MeshBasicMaterial({ map: display, side: original.side, toneMapped: false });
+    screen.material = material;
+    return () => {
+      screen.material = original;
+      material.dispose();
+    };
+  }, [display, materials, scene, onReady]);
+  return <Center><primitive object={scene} rotation={[0, -0.2, 0]} /></Center>;
+}
 
-const Computers = ({ isMobile }) => {
-  const computer = useGLTF("./mouad_pc/pcMouad.gltf");
-
+export default function ComputersCanvas() {
+  const [dragged, setDragged] = useState(false);
+  const [ready, setReady] = useState(false);
   return (
-    <mesh>
-      <hemisphereLight intensity={0.15} groundColor="black" />
-      <spotLight
-        position={[-20, 50, 10]}
-        angle={0.12}
-        penumbra={1}
-        intensity={1}
-        castShadow
-        shadow-mapSize={isMobile ? 256 : 512} // Optimize shadows for mobile
-      />
-      <pointLight intensity={0.8} />
-      <primitive
-        object={computer.scene}
-        scale={isMobile ? 0.3 : 0.75} // Adjust scale for mobile
-        position={isMobile ? [0, -2.5, -0.8] : [0, -3.25, -1.5]} // Shift up for mobile
-        rotation={[-0.01, -0.2, -0.1]}
-      />
-    </mesh>
+    <>
+      <Canvas frameloop="demand" dpr={[1, 1.5]} camera={{ position: [18, 5, 9], fov: 36 }}>
+        <hemisphereLight intensity={1.4} groundColor="#6456a1"/>
+        <directionalLight position={[6, 9, 5]} intensity={3.8}/>
+        <pointLight position={[-4, 6, 2]} color="#987aff" intensity={100}/>
+        <Suspense fallback={null}><Computer onReady={setReady}/></Suspense>
+        <OrbitControls enableZoom={false} enablePan={false} rotateSpeed={0.55}
+          minPolarAngle={Math.PI * .32} maxPolarAngle={Math.PI * .48}
+          onStart={() => setDragged(true)}/>
+      </Canvas>
+      {!ready && <span className="loading-scene" role="status">Loading 3D workstation…</span>}
+      {ready && !dragged && <span className="rotate"><Icon name="rotate" size={19}/>Drag to rotate</span>}
+    </>
   );
-};
-
-const ComputersCanvas = () => {
-  const isMobile = useIsMobile(750);
-  const forceUpdate = useForceUpdate();
-
-  useEffect(() => {
-    setTimeout(() => forceUpdate(), 200);
-  }, []);
-
-  return (
-    <Canvas
-      key={Math.random()}
-      frameloop="demand"
-      shadows
-      dpr={[1, 1.5]} // Balanced DPI for mobile
-      camera={{
-        position: [20, 3, 5],
-        fov: isMobile ? 35 : 30, // Wider FOV for mobile
-      }}
-      gl={{
-        antialias: true,
-        alpha: true,
-        powerPreference: "high-performance",
-        preserveDrawingBuffer: true,
-      }}
-    >
-      <Suspense fallback={<CanvasLoader />}>
-        <OrbitControls
-          enableZoom={false}
-          enableDamping={true} // Improve smoothness
-          dampingFactor={0.1}
-          rotateSpeed={0.5} // Prevent laggy rotation
-          maxPolarAngle={Math.PI / 2}
-          minPolarAngle={Math.PI / 2}
-          enablePan={isMobile} // Allow touch drag on mobile
-        />
-        <Computers isMobile={isMobile} />
-      </Suspense>
-
-      <Preload all />
-    </Canvas>
-  );
-};
-
-export default ComputersCanvas;
+}

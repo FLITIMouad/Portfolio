@@ -1,18 +1,19 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import { useState } from "react";
-import { PortfolioPage,TerminalPage } from "@pages";
+import { lazy, Suspense } from "react";
+import PortfolioPage from "@pages/PortfolioPage";
+
+const TerminalPage = lazy(() => import("@pages/TerminalPage"));
 
 const App = () => {
- 
-  const [historical, setHistorical] = useState([]);
- 
   return (
     <BrowserRouter>
-      <Routes>
-       <Route  path="/terminal"  element={<TerminalPage />} />
-       <Route  path="/" element={<PortfolioPage/>} />
-       <Route path="*" element={<h1>404 - Page Not Found</h1>} />
-      </Routes>
+      <Suspense fallback={<p className="p-6" role="status">Opening terminal…</p>}>
+        <Routes>
+          <Route path="/terminal" element={<TerminalPage />} />
+          <Route path="/" element={<PortfolioPage />} />
+          <Route path="*" element={<h1>404 - Page Not Found</h1>} />
+        </Routes>
+      </Suspense>
     </BrowserRouter>
   );
 };

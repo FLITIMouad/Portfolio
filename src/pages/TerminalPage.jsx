@@ -1,15 +1,9 @@
-import React from 'react';
-import { MobileTerminal, Navbar } from '@components';
+import MobileTerminal from "../components/MobileTerminal";
 
-const TerminalPage = () => {
-    return (
-        <div className="h-screen w-screen flex flex-col bg-primary">
-            <Navbar />
-            <div className="flex-grow">
-                <MobileTerminal />
-            </div>
-        </div>
-    );
-};
-
-export default TerminalPage;
+export default function TerminalPage() {
+  return (
+    <main className="terminal-page">
+      <MobileTerminal />
+    </main>
+  );
+}

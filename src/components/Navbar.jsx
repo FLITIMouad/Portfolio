@@ -1,109 +1,48 @@
-import React, { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-
-import { styles } from "../styles";
+import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { navLinks } from "@constants";
-import { logometa, menu, close } from "@assets";
-import { useIsMobile } from "@hooks";
+import Icon from "./Icon";
 
-
-const Navbar = ({openModal=()=>{}}) => {
+export default function Navbar({ openModal }) {
+  const [expanded, setExpanded] = useState(false);
   const [active, setActive] = useState("");
-  const [toggle, setToggle] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const isMobile =useIsMobile();
+  const menu = useRef(null);
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollTop = window.scrollY;
-      if (scrollTop > 100) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
+    const sections = navLinks.map(({ id }) => document.getElementById(id));
+    const update = () => {
+      const current = sections.filter(el => el && el.getBoundingClientRect().top <= 130).pop();
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      setActive(atEnd ? "contact" : current?.id || "");
     };
-
-    window.addEventListener("scroll", handleScroll);
-
-    return () => window.removeEventListener("scroll", handleScroll);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
   }, []);
 
   return (
-    <nav
-      className={`${
-        styles.paddingX
-      } w-full flex items-center py-5 fixed top-0 z-20 ${
-        scrolled ? "bg-primary" : "bg-transparent"
-      }`}
-    >
-      <div className='w-full flex justify-between items-center max-w-7xl mx-auto'>
-        <Link
-          to='/'
-          className='flex items-center gap-2'
-          onClick={() => {
-            setActive("");
-            window.scrollTo(0, 0);
-          }}
-        >
-          <img src={logometa} alt='logo' className='w-9 h-9 object-contain' />
-          <p className='text-white text-[18px] font-bold cursor-pointer flex '>
-            Mouad &nbsp;
-            <span className='sm:block hidden'> | Dotnet & JavaScript Mastery</span>
-          </p>
-        </Link>
-
-        <ul className='list-none hidden sm:flex flex-row gap-10'>
-          {navLinks.map((nav) => (
-            <li
-              key={nav.id}
-              className={`${
-                active === nav.title ? "text-white" : "text-secondary"
-              } hover:text-white text-[18px] font-medium cursor-pointer`}
-              onClick={() => setActive(nav.title)}
-            >
-              <a href={`#${nav.id}`} onClick={()=>{
-                if(nav.id.includes('terminal')){
-                  openModal();
-                }
-              }}>{nav.title}</a>
-            </li>
+    <header className="topbar" onKeyDown={e => {
+      if (e.key === "Escape" && expanded) {
+        setExpanded(false);
+        menu.current.focus();
+      }
+    }} onBlur={e => {
+      if (!e.currentTarget.contains(e.relatedTarget)) setExpanded(false);
+    }}>
+      <div className="wrap nav-row">
+        <a className="brand" href="#home" onClick={() => setExpanded(false)}>
+          <img width="40" height="34" src="/monogram.svg" alt="" />Mouad Fliti
+        </a>
+        <button ref={menu} className="menu-switch" aria-label="Toggle navigation" aria-expanded={expanded} aria-controls="sections" onClick={() => setExpanded(!expanded)}>
+          <Icon name={expanded ? "close" : "menu"} size={24}/>
+        </button>
+        <nav id="sections" aria-label="Main" className={expanded ? "expanded" : ""}>
+          {navLinks.map(({ id, title }) => (
+            <a key={id} href={`#${id}`} aria-current={active === id ? "location" : undefined} onClick={() => setExpanded(false)}>{title}</a>
           ))}
-        </ul>
-
-
-        <div className='sm:hidden flex flex-1 justify-end items-center'>
-          <img
-            src={toggle ? close : menu}
-            alt='menu'
-            className='w-[28px] h-[28px] object-contain'
-            onClick={() => setToggle(!toggle)}
-          />
-
-          <div
-            className={`${
-              !toggle ? "hidden" : "flex"
-            } p-6 black-gradient absolute top-20 right-0 mx-4 my-2 min-w-[140px] z-10 rounded-xl`}
-          >
-            <ul className='list-none flex justify-end items-start flex-1 flex-col gap-4'>
-              {navLinks.map((nav) => (
-                <li
-                  key={nav.id}
-                  className={`font-poppins font-medium cursor-pointer text-[16px] ${
-                    active === nav.title ? "text-white" : "text-secondary"
-                  }`}
-                  onClick={() => {
-                    setToggle(!toggle);
-                    setActive(nav.title);
-                  }}
-                >
-                 {nav.id.includes('terminal') && isMobile ? (<Link to={nav.id}>{nav.title}</Link>) : <a href={`/#${nav.id}`}>{nav.title}</a>} 
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+        </nav>
+        <button className="terminal-link desktop-terminal" onClick={openModal}><Icon name="terminal"/>Terminal</button>
+        <Link className="terminal-link mobile-terminal" to="/terminal"><Icon name="terminal"/>Terminal</Link>
       </div>
-    </nav>
+    </header>
   );
-};
-
-export default Navbar;
+}

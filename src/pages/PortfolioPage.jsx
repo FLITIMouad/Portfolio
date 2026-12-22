@@ -1,49 +1,47 @@
-import React, { useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from "react";
+import Navbar from "../components/Navbar";
+import Hero from "../components/Hero";
+import Works from "../components/Works";
+import Experience from "../components/Experience";
+import Tech from "../components/Tech";
+import About from "../components/About";
+import Credentials from "../components/Credentials";
+import Feedbacks from "../components/Feedbacks";
+import Contact from "../components/Contact";
 
-import {
-  About,
-  Contact,
-  Experience,
-  Feedbacks,
-  Hero,
-  Navbar,
-  Tech,
-  Works,
-  StarsCanvas,
-  ModalFl,
-  Terminal,
-} from "@components";
+const Terminal = lazy(() => import("../components/Terminal"));
 
-const PortfolioPage = () => {
- const [isModalOpen, setIsModalOpen] = useState(false);
-     const openModal = () => {
-        setIsModalOpen(true);
-      };
-    
-      const closeModal = () => {
-        setIsModalOpen(false);
-      };
-    
+export default function PortfolioPage() {
+  const [terminal, setTerminal] = useState(false);
+  const close = () => setTerminal(false);
+  useEffect(() => {
+    const target = document.getElementById(location.hash.slice(1));
+    target?.scrollIntoView({ behavior: "instant" });
+  }, []);
+
   return (
-    <div className='relative z-0 bg-primary '>
-    <div className='bg-hero-pattern bg-cover bg-no-repeat bg-center'>
-      <Navbar openModal={openModal} />
-      <Hero />
-    </div>
-    <About />
-    <Experience />
-    <Tech />
-    <Works />
-    <Feedbacks />
-    <div className='relative z-0'>
-      <Contact />
-      <StarsCanvas />
-    </div>
-    <ModalFl isOpen={isModalOpen} onRequestClose={closeModal} title='Terminal'>
-       <Terminal />
-    </ModalFl>
-  </div>
-  )
+    <>
+      <a className="skip" href="#projects">Skip to projects</a>
+      <Navbar openModal={() => setTerminal(true)} />
+      <main>
+        <Hero />
+        <Works />
+        <Experience />
+        <Tech />
+        <About />
+        <Credentials />
+        <Feedbacks />
+        <Contact />
+      </main>
+      <footer className="wrap">
+        <span>© {new Date().getFullYear()} Mouad Fliti</span>
+        <a href="#home">Back to top ↑</a>
+      </footer>
+      {terminal && (
+        <Suspense fallback={<p role="status" className="fixed bottom-4 right-4">Opening terminal…</p>}>
+          <Terminal onClose={close} />
+        </Suspense>
+      )}
+    </>
+  );
 }
-
-export default PortfolioPage
