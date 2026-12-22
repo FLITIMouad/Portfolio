@@ -1,223 +1,106 @@
-import {
-  mobile,
-  backend,
-  creator,
-  web,
-  javascript,
-  typescript,
-  html,
-  css,
-  reactjs,
-  nodejs,
-  mongodb,
-  git,
-  figma,
-  docker,
-  sqli,
-  sgs,
-  carrent,
-  CV,
-  loyer,
-  nabil,
-  mehdi,
-  medbr,
-  profile,
-  khalil,
-  portfolio,
-  dotnet,
-  sql,
-  azure,
-  kafaka, 
-  rabbitmq 
-} from "@assets";
-
+import { nabil, mehdi, medbr, profile, khalil } from "@assets";
 
 export const navLinks = [
-  {
-    id: "about",
-    title: "About",
-  },
-  {
-    id: "work",
-    title: "Work",
-  },{
-    id: "skills",
-    title: "Skills",
-  },
-  {
-    id: "contact",
-    title: "Contact",
-  },
-  {
-    id: "terminal",
-    title: "Open Terminal",
-  },
+  { id: "projects", title: "Projects" },
+  { id: "work", title: "Experience" },
+  { id: "skills", title: "Skills" },
+  { id: "about", title: "About" },
+  { id: "contact", title: "Contact" },
 ];
 
-const services = [
-  {
-    title: "Web Developer",
-    icon: web,
-  },
-  {
-    title: "Backend Developer",
-    icon: backend,
-  },
-
-  {
-    title: "DevOps engineer",
-    icon: mobile,
-  },
-  {
-    title: "Lead Tech",
-    icon: creator,
-  },
-
+export const skillGroups = [
+  { name: "Backend", icon: "code", category: "backend", items: ["C#", ".NET 10", "ASP.NET Core", "REST APIs", "Node.js", "Python", "Java"] },
+  { name: "Frontend", icon: "display", category: "frontend", items: ["Angular", "TypeScript", "React", "JavaScript", "Vue.js", "Blazor", "HTML", "CSS", "Figma"] },
+  { name: "AI & developer tools", icon: "terminal", category: "ai", items: ["Generative AI", "Mistral", "Visual Studio extensions (VSIX)", "Roslyn", "MSBuild"] },
+  { name: "Cloud & delivery", icon: "cloud", category: "cloud", items: ["Azure Functions", "Azure DevOps", "Terraform", "Docker", "AWS", "Jenkins", "CI/CD", "Git"] },
+  { name: "Architecture", icon: "layers", category: "architecture", items: ["Microservices", "CQRS", "DDD", "Event-driven systems", "Kafka", "RabbitMQ", "Azure Service Bus", "Event Hubs"] },
+  { name: "Testing", icon: "check", category: "testing", items: ["xUnit", "TDD", "BDD", "Integration testing", "Playwright", "Jest", "Selenium"] },
+  { name: "Databases", icon: "database", category: "database", items: ["SQL Server", "MongoDB", "PostgreSQL", "Azure Cosmos DB"] },
+  { name: "DevSecOps", icon: "check", category: "devsecops", items: ["Fortify", "Qualys", "Sonatype Nexus IQ", "SonarQube", "Code review"] },
+  { name: "Microsoft platforms", icon: "display", category: "crm", items: ["Dynamics 365", "Power Platform", "Power Apps", "XrmToolBox"] },
 ];
 
-const technologies = [  
-  {
-    name: "Dot Net",
-    icon: dotnet,
-    level:100
-  },
-  {
-    name: "Azure",
-    icon: azure,
-    level:70
-  },
-  {
-    name: "SQl server",
-    icon: sql,
-    level:100
-  },
-  {
-    name: "Kafka",
-    icon: kafaka,
-    level:95
-  },
-  {
-    name: "RabbitMQ",
-    icon: rabbitmq,
-    level:95
-  },
-  {
-    name: "MongoDB",
-    icon: mongodb,
-    level:80
-  },
-  {
-    name: "JavaScript",
-    icon: javascript,
-    level:100
-  },
-  {
-    name: "TypeScript",
-    icon: typescript,
-    level:100
-  },
-  {
-    name: "React JS",
-    icon: reactjs,
-    level:98
-  },
-  {
-    name: "HTML 5",
-    icon: html,
-    level:100
-  },
-  {
-    name: "CSS 3",
-    icon: css,
-    level:100
-  },
-  {
-    name: "Node JS",
-    icon: nodejs,
-    level:90
-  },
-  {
-    name: "git",
-    icon: git,
-    level:100
-  },
-  {
-    name: "figma",
-    icon: figma,
-    level:50
-  },
-  {
-    name: "docker",
-    icon: docker,
-    level:80
-  },
-];
-
-export const radarData = {
-  labels: technologies.map((s) => s.name),
-  datasets: [
-    {
-      label: "Skill Level",
-      data: technologies.map((s) => s.level),
-      backgroundColor: "rgba(34, 202, 236, 0.2)",
-      borderColor: "#22caec",
-      borderWidth: 2,
-    },
-  ],
-};
+const technologies = skillGroups.flatMap(({ items, category }) =>
+  items.map(name => ({ name, category }))
+);
 
 const experiences = [
   {
-    title: "Team Lead - Plateforme APM/AP",
-    company_name: "SQLI - SGS",
-    date: "2023 - Present",
-    icon:sgs,
-    iconBg: "#1d1836",
+    title: "Senior Full-Stack Consultant · .NET & Angular",
+    company_name: "Axones · BNP Paribas · Paris",
+    date: "Jul 2026 – Present",
     points: [
-      "Managing DevOps, frontend, backend, and reporting.",
-      "Optimized audit planning and implemented an offline-first architecture.",
-      "Spearheaded communication between developers and stakeholders.",
-      "Ensured seamless synchronization between online and offline modes.",
+      "Build and modernize banking applications for BNP Paribas Compliance using C#, .NET 10, Angular 22, TypeScript, SQL and REST APIs.",
+      "Develop Visual Studio extensions that use generative AI to help developers write C# unit tests.",
+      "Work with security and infrastructure teams to resolve findings from Fortify, Qualys and Sonatype Nexus IQ.",
+      "Maintain Jenkins pipelines, investigate build failures and resolve SonarQube findings. Write unit and integration tests to guard against regressions.",
     ],
   },
   {
-    title: "Fullstack Developer - Plateforme CertiQ",
-    company_name: "SQLI - SGS",
-    date: "2022 - 2023",
-    iconBg: "#232631",
-    icon:sgs,
+    title: "Azure & .NET Consultant",
+    company_name: "Viseo · Lacoste",
+    date: "May 2025 – May 2026",
     points: [
-      "Optimized audit management system by enhancing data security and automation.",
-      "Refactored platform for improved maintainability.",
-      "Collaborated with stakeholders to integrate critical features.",
-      "Improved data synchronization and contract automation.",
+      "Built and refactored Azure Functions to connect Lacoste’s e-commerce, CRM, content, product and warehouse systems through Service Bus, HTTP, timer and blob triggers.",
+      "Provisioned environments with Terraform and ARM templates in Azure DevOps pipelines.",
+      "Used test-driven development with xUnit, documented each integration and investigated production incidents in Application Insights.",
     ],
   },
   {
-    title: "Software Engineer - Solution PIM Composable",
-    company_name: "SQLI",
-    date: "2022",
-    iconBg: "#1d1836",
-    icon:sqli,
+    title: "Full-Stack Developer & Tech Lead",
+    company_name: "SQLI · SGS and other clients",
+    date: "Nov 2021 – May 2025",
     points: [
-      "Developed a modular and scalable e-commerce product management system.",
-      "Implemented deployment automation, improving efficiency by 40%.",
-      "Adopted a flexible, composable architecture for scalability.",
-    ],
-  },
-  {
-    title: "CRM UI Customization - Microsoft Dynamics 365",
-    company_name: "SQLI",
-    date: "2021 - 2022",
-    iconBg: "#232631",
-    icon:sqli,
-    points: [
-      "Customized UI to enhance the user experience on mobile and web.",
-      "Developed Proof of Concepts (POCs) for client-specific UI needs.",
-      "Optimized system performance for faster and smoother operations.",
+      "SGS APM/AP (2023–2025) — Led frontend, backend, DevOps and reporting for an audit planning platform. Designed offline synchronization with .NET Core, Angular 17, Cosmos DB and Azure Event Hubs.",
+      "SGS CertiQ (2022–2023) — Automated contract management and improved audit reporting and data integration with React, .NET Core, SQL Server and Stimulsoft.",
+      "Composable PIM (2022) — Built a modular product information system for e-commerce with .NET Core and Azure Functions. Automated deployments with Terraform.",
+      "Dynamics 365 (2021–2022) — Prototyped and optimized product views for the web and Power Apps using JavaScript, .NET Framework and XrmToolBox.",
     ],
   },
 ];
+
+const education = [
+  {
+    school: "SupMTI",
+    degree: "Engineering Degree — Software Development",
+    date: "",
+  },
+  {
+    school: "OFPPT",
+    degree: "Specialized Technician — Software Development",
+    date: "",
+  },
+];
+
+const certifications = [
+  { code: "AZ-900", name: "Microsoft Azure Fundamentals" },
+  { code: "PL-900", name: "Microsoft Power Platform Fundamentals" },
+  { code: "PL-100", name: "Microsoft Power Platform App Maker" },
+  { code: "PL-200", name: "Microsoft Power Platform Functional Consultant" },
+];
+
+const languages = [
+  { name: "French", level: 100 },
+  { name: "Arabic", level: 100 },
+  { name: "English", level: 85 },
+  { name: "German", level: 30 },
+];
+
+export const yearsExperience = 5;
+
+const bio = `I have ${yearsExperience} years of experience in software engineering. At SGS, I led development of an audit platform that works without an internet connection. At Lacoste, I connected retail systems with Azure Functions. Across my work, I’ve helped cut deployment time by 30%.`;
+
+export const developerToolsBio = "At Axones, I work on banking software and build tools for other developers. I’m particularly interested in testing, from generating xUnit tests in Visual Studio to automating browser workflows with Playwright and TypeScript.";
+
+const contactInfo = {
+  title: "Senior Full-Stack Consultant",
+  focus: ".NET · Angular · Azure",
+  location: "Île-de-France, France",
+  phone: "+33 7 46 31 81 82",
+  email: "mouadfliti@gmail.com",
+  linkedin: "https://linkedin.com/in/mouad-fliti/",
+  github: "https://github.com/FLITIMouad",
+};
 
 
 const testimonials = [
@@ -264,247 +147,50 @@ const testimonials = [
 ];
 
 
+export const testGenerator = {
+  name: "AI Unit Test Generator",
+  slug: "testgen",
+  aliases: ["vsix", "ai", "ai-unit-test-generator"],
+  type: "Visual Studio extension · Internal project",
+  description: "I built a Visual Studio extension that uses AI to draft xUnit tests for a C# class. It checks that the tests compile against the project before opening a preview for developer review.",
+  highlights: [
+    "Roslyn identifies methods, overloads and branches, including early returns and exceptions.",
+    "A Mistral-compatible model drafts tests using the project’s types and method signatures.",
+    "The extension compiles the draft in memory and requests corrections for compiler errors or missing scenarios while preserving existing assertions.",
+    "Developers review the preview and decide what to save. Running the tests and measuring coverage are separate steps.",
+  ],
+  tags: ["C#", ".NET 10", "VSIX", "Roslyn", "xUnit", "Mistral"],
+};
+
 const projects = [
+  testGenerator,
   {
     name: "CarsShop",
-    description:
-      "A real-time auction platform for cars using a microservices architecture, ensuring high performance and scalability for bidding in real-time.",
-    tags: [
-      {
-        name: ".NET Core",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "PostgreSQL",
-        color: "green-text-gradient",
-      },
-      {
-        name: "MongoDB",
-        color: "pink-text-gradient",
-      },
-      {
-        name: "RabbitMQ",
-        color: "orange-text-gradient",
-      },
-    ],
-    image: carrent,
+    slug: "carsshop",
+    type: "Real-time car auctions",
+    description: "A live bidding platform built with .NET microservices. CQRS separates bid updates from auction queries, with RabbitMQ carrying events between services.",
+    highlights: ["Implemented CQRS and event-driven microservices", "Reduced latency for real-time bidding"],
+    tags: [".NET Core", "PostgreSQL", "MongoDB", "RabbitMQ"],
     source_code_link: "https://github.com/FLITIMouad/Auction",
   },
   {
-    name: "Avocat Cross-Platform",
-    description:
-      "A cross-platform legal case management application for managing client files and legal documents efficiently.",
-    tags: [
-      {
-        name: "React.js",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "Electron",
-        color: "green-text-gradient",
-      },
-      {
-        name: "Node.js",
-        color: "pink-text-gradient",
-      },
-      {
-        name: "MongoDB",
-        color: "orange-text-gradient",
-      },
-    ],
-    image: loyer,
+    name: "Avocat",
+    slug: "avocat-cross-platform",
+    type: "Legal case management",
+    description: "A case management app for organizing client files and legal documents. One React interface serves both the web app and the Electron desktop client.",
+    highlights: ["Protected sensitive client data", "Shared a React interface across web and desktop"],
+    tags: ["React", "Electron", "Node.js", "MongoDB"],
     source_code_link: "https://github.com/FLITIMouad/Avocat_App_Across_Platform",
   },
   {
-    name: "Portfolio Website",
-    description:
-      "A personal portfolio website showcasing my projects, skills, and experiences with an interactive terminal interface.",
-    tags: [
-      {
-        name: "React.js",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "Tailwind CSS",
-        color: "green-text-gradient",
-      },
-      {
-        name: "Three.js",
-        color: "pink-text-gradient",
-      },
-    ],
-    image: portfolio,
-    source_code_link: "https://github.com/your-repo/portfolio",
+    name: "Portfolio",
+    slug: "portfolio-website",
+    type: "Interactive developer portfolio",
+    description: "Explore my work through a 3D workstation or an interactive terminal. Both interfaces read from the same project and experience data.",
+    highlights: ["Built the workstation with Three.js and React Three Fiber", "Added terminal commands, history and autocomplete"],
+    tags: ["React", "Tailwind CSS", "Three.js"],
+    source_code_link: "https://github.com/FLITIMouad/Portfolio",
   },
 ];
-const commands = {
-  init:     `
-    ███╗   ███╗ ██████╗ ██╗   ██╗ █████╗ ██████╗ 
-    ████╗ ████║██╔═══██╗██║   ██║██╔══██╗██╔══██╗
-    ██╔████╔██║██║   ██║██║   ██║███████║██║  ██║
-    ██║╚██╔╝██║██║   ██║██║   ██║██╔══██║██║  ██║
-    ██║ ╚═╝ ██║╚██████╔╝╚██████╔╝██║  ██║██████╔╝
-    ╚═╝     ╚═╝ ╚═════╝  ╚═════╝ ╚═╝  ╚═╝╚═════╝ 
 
-  Welcome to my portfolio. Type  'mouad help' to see available commands.`,
-  help: (
-    <pre className="whitespace-pre-wrap text-green-400">
-      {`
-            Usage: mouad.exe [help | -h] [about | -a] [experience | -e] 
-                             [projects | -p] [contact | -c] [clear | clr]
-                             [download | -d]
-
-            Available commands:
-            help, -h     Display this help menu
-            about,  -a   Show information about me
-            experience, -e  Show my work experience
-            projects, -p  List my projects
-            contact, -c  Display contact information
-            download -d  Download my CV
-            clear, clr    Clear the terminal
-            `}
-    </pre>
-  ),
-  about: (
-    <pre className='whitespace-pre-wrap text-green-400'>
-      {`
-      =============================
-           ABOUT MOuAD FLITI
-      =============================
-      
-      👨‍💻 Full-Stack .NET Developer | Team Lead
-      📅 3+ Years of Experience
-      🚀 Expert in .NET / .Net Core, React, Angular ...
-      ☁️ Cloud & DevOps: Azure, Terraform, CI/CD
-      🏗️ Software Architecture: CQRS, DDD, TDD
-      🎯 Passionate about problem-solving & leadership
-      
-      Type 'skills' to see my technical stack.
-      `}
-    </pre>
-  ),
-  skills: (
-    <pre className='whitespace-pre-wrap text-green-400'>
-      {`
-      =============================
-             TECHNICAL SKILLS
-      =============================
-      
-      🖥️ Languages: C#, Python, JavaScript, TypeScript
-      📦 Frameworks: .NET Core, ASP.NET, Vue.js, Blazor, Angular, React.js
-      🗄️ Databases: SQL Server, MongoDB, PostgreSQL, CosmosDB
-      ☁️ Cloud: Azure, AWS
-      ⚙️ DevOps: Azure DevOps, Docker, Terraform, Git
-      🛠️ Testing: Xunit, Jest, Selenium
-      🏗️ Architecture: CQRS, Microservices,Gestion
-d’asynchronisme (Kafka,RabbitMQ) , Domain-Driven Design (DDD), Test-Driven Development (TDD)
-      🛠️ CRM: Microsoft Dynamics 365, Microsoft Power Platform
-      
-      =============================
-         TRANSVERSAL SKILLS
-      =============================
-      
-      🤝 Leadership d’équipe
-      🎯 Gestion des priorités
-      🔄 Collaboration interfonctionnelle
-      ⚡ Optimisation des processus
-      
-      Type 'experience' to see my work history.
-      `}
-    </pre>
-  ),
-  experiences: (
-    <pre className='whitespace-pre-wrap text-green-400'>
-      {`
-    =============================
-           WORK EXPERIENCE
-    =============================
-    
-    🔹 Plateforme DIGIAPP(APM/AP) (2023 – Present)
-       🛠️ Tech Lead managing DevOps, frontend, backend, and reporting
-       🚀 Improved audit planning and offline-first architecture
-       🔗 Technologies: .NET Core, Angular, Azure Cosmos DB, Azure Event Hub, Docker
-    
-    🔹 Plateforme CertiQ (2022 – 2023)
-       🔍 Optimized an audit management platform
-       🛠️ Enhanced data integration, security, and contract automation
-       🔗 Technologies: .NET Core, Vue.js, SQL Server, Azure Event Hub, Stimulsoft
-    
-    🔹 Solution PIM Composable (2022)
-       ⚙️ Developed a flexible e-commerce product management system
-       📈 Automated deployments (40% efficiency boost) with modular design
-       🔗 Technologies: .NET Core, Terraform, Azure Functions
-    
-    🔹 CRM UI Customization (2021 – 2022)
-       📱 Optimized UI for Microsoft Dynamics 365 on mobile & web
-       🛠️ Developed POCs and enhanced performance across platforms
-       🔗 Technologies: Dynamics 365, Power Platform, .NET Framework, XrmToolBox, JavaScript
-    
-    Type 'projects' to see my featured projects.
-    `}
-    </pre>
-  ),
-  projects:
-    (
-      <pre className='whitespace-pre-wrap text-green-400'>
-        {`
-=============================
-       PROJECTS
-=============================
-
-🚗 CarsShop - Real-time Auction Platform
- 🏗️ Built using Microservices Architecture
- 🔗 Technologies: .NET Core, PostgreSQL, MongoDB, RabbitMQ, CQRS
-
-⚖️ Avocat Cross-Platform - Legal Case Management
- 📱 Developed a web & desktop app for document management
- 🔗 Technologies: React.js, Electron, Node.js, MongoDB
-
-💼 Portfolio Website
- 🌐 An interactive portfolio showcasing my work & skills
- 🔗 Technologies: React.js, Tailwind CSS, Three.js
-
-Type 'contact' to reach out!
-`}
-      </pre>
-    ),
-  contact: (
-    <pre className='whitespace-pre-wrap text-green-400 text-center'>
-      {`
-=============================
-     CONTACT INFO
-=============================
-`}<p className="pl-5">📧 Email:  <a href='mailto:mouadfliti@gmail.com' target='_blank' className="text-green-400">➤ mouadfliti@example.com</a></p>
-      <p>🔗 LinkedIn:  <a href='https://linkedin.com/in/mouad-fliti/' target='_blank' className="text-green-400">➤ mouad fliti</a></p>
-      <p>🐙 GitHub:  <a href='https://github.com/FLITIMouad' target='_blank' className="text-green-400">➤ mouad fliti</a></p>
-      <p>📞 Phone: +212 6 59 14 57 69</p>
-      <p>Type 'help | -h' to see available commands.</p>
-    </pre>
-  ),
-  download:( <pre className='whitespace-pre-wrap text-green-400 text-center'>
-    {`
-=============================
-       DOWNLOAD CV
-=============================`}
-  <p>📄 Click below to download my CV:</p>
-  <a href={CV} download className='text-blue-400 underline'>Download CV</a>
-
-  <p>Type 'help | -h' to see available commands.</p>
-  </pre>),
-  clear: "clear",
-
-}
-
-const shortCutcommands = {
-  "-i": commands.init,
-  "-h": commands.help,
-  "-a": commands.about,
-  "-s": commands.skills,
-  "-e": commands.experiences,
-  "-p": commands.projects,
-  "-c": commands.contact,
-  "-d": commands.download,
-  clr: commands.clear,
-
-}
-export { services, technologies, experiences, testimonials, projects, commands, shortCutcommands };
+export { technologies, experiences, testimonials, projects, education, certifications, languages, contactInfo, bio };

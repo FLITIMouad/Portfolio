@@ -79,6 +79,9 @@ web_modules/
 .env.production.local
 .env.local
 
+# Local Vercel project settings, environment variables and build output
+.vercel/
+
 # parcel-bundler cache (https://parceljs.org/)
 .cache
 .parcel-cache

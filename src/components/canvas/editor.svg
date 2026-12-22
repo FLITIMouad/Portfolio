@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="576" viewBox="0 0 1024 576">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#161735"/><stop offset="1" stop-color="#32234b"/></linearGradient>
+  </defs>
+  <rect width="1024" height="576" fill="url(#bg)"/>
+  <rect width="1024" height="60" fill="#353057"/>
+  <circle cx="34" cy="30" r="10" fill="#ff808b"/><circle cx="68" cy="30" r="10" fill="#ffdb85"/><circle cx="102" cy="30" r="10" fill="#6dffd3"/>
+  <g font-family="monospace" font-size="33" fill="#e1dcff">
+    <text x="400" y="41" font-size="27">MouadFliti.cs</text>
+    <g fill="#8980ad" font-size="25">
+      <text x="30" y="129">1</text><text x="30" y="185">2</text><text x="30" y="241">3</text>
+      <text x="30" y="297">4</text><text x="30" y="353">5</text><text x="30" y="409">6</text>
+      <text x="30" y="465">7</text>
+    </g>
+    <path d="M75 60V576" stroke="#675994" stroke-width="2"/>
+    <text x="114" y="129" fill="#bb99ff">public class <tspan fill="#74dcff">MouadFliti</tspan></text>
+    <text x="114" y="185">{</text>
+    <text x="176" y="241"><tspan fill="#d998ff">string</tspan> role = <tspan fill="#85f8d4">"Engineer"</tspan>;</text>
+    <text x="176" y="297"><tspan fill="#d998ff">string</tspan> cloud = <tspan fill="#85f8d4">"Azure"</tspan>;</text>
+    <text x="176" y="353"><tspan fill="#d998ff">string</tspan> stack = <tspan fill="#85f8d4">".NET"</tspan>;</text>
+    <text x="114" y="409">}</text>
+    <path d="M116 437v32" stroke="#cab5ff" stroke-width="5"/>
+  </g>
+  <rect y="552" width="1024" height="24" fill="#9061fb"/>
+</svg>
