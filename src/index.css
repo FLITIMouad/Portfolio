@@ -194,6 +194,30 @@ figcaption { gap: 15px; font-size: 14px; }
 figcaption strong { display: block; color: white; font-size: 16px; }
 figcaption img { border-radius: 50%; height: 50px; object-fit: cover; }
 
+/* Engineering notes */
+.highlight { align-items: center; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+.highlight.compact { grid-template-columns: 1fr; }
+.highlight:last-child { margin-bottom: 0; }
+.thread-art { width: 100%; font-family: var(--mono); filter: drop-shadow(0 0 12px #9f79ff50); }
+.post-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 22px; margin-top: 20px; }
+.post-actions a { display: flex; align-items: center; gap: 6px; font-size: 15px; color: #d3bdff; padding-block: 8px; }
+.post-actions a:hover { color: white; }
+.post-actions button[aria-expanded=true] svg { transform: rotate(180deg); }
+.post-preview:not([hidden]) {
+  grid-column: 1 / -1; display: grid; grid-template-columns: inherit; gap: inherit;
+  scroll-margin-block: 124px 24px;
+  border-top: 1px solid var(--line); padding-top: clamp(24px, 3vw, 36px);
+}
+.post-preview > div:only-child { grid-column: 1 / -1; max-width: 70ch; }
+.post-preview h4 { font-size: 22px; font-weight: 700; letter-spacing: -.025em; }
+.post-preview p { margin-top: 12px; color: #c4c6da; line-height: 1.65; }
+.post-example { align-self: start; }
+.post-example [aria-live] > div { margin: 0 20px 20px; line-height: 1.65; color: #ded8f5; }
+@media (max-width: 960px) {
+  .highlight { grid-template-columns: 1fr; }
+  .thread-art { grid-row: 1; width: min(100%, 410px); margin: auto; }
+}
+
 /* Contact */
 #contact { display: grid; grid-template-columns: 55% 45%; align-items: center; }
 #contact h2 { margin-bottom: 16px; }

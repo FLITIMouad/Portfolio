@@ -1,5 +1,11 @@
 # Portfolio
 
+## Engineering notes
+
+Copy an entry in [src/constants/linkedin.js](src/constants/linkedin.js) and edit its details. The **Read preview** button displays the local `preview.title` and `preview.paragraphs` inline. Omit `preview.example` for a text-only preview and `artwork` to leave out the CPU illustration.
+
+The secondary link opens `article` or falls back to the original post `url`. A quoted URL alone creates a link without a preview. The page never fetches content from LinkedIn.
+
 ## Deploy to Vercel
 
 [Deploy portfolio to Vercel](.github/workflows/deploy-vercel.yml) builds and publishes production on every push to `main`. To redeploy, select **Actions → Deploy portfolio to Vercel → Run workflow** on `main`. Other branches are skipped.

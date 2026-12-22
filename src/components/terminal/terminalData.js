@@ -68,5 +68,7 @@ export const sectionAnchors = {
   skills: "skills",
   projects: "projects",
   work_projects: "projects",
+  writing: "linkedin",
+  linkedin: "linkedin",
   contact: "contact",
 };
